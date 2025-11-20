@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Flowstate Pomodoro
 
-## Getting Started
+An AI-assisted Pomodoro timer that turns a free-form task description into a structured routine with focus blocks, recovery cues, and an in-app countdown. Built with Next.js (App Router), Tailwind CSS, and an OpenAI-powered route (with a resilient offline fallback) so you can keep momentum even without API access.
 
-First, run the development server:
+### Features
+
+- **Natural-language planner:** Describe your day and receive a customized schedule (focus cycles, breaks, summary, energy cues).
+- **AI + heuristic safety net:** Uses OpenAI when `OPENAI_API_KEY` is provided, otherwise generates a smart fallback routine locally.
+- **Live timer controls:** Start/pause/skip/reset the current block with a visually rich display that mirrors the generated sessions.
+- **Session insights:** See total focus minutes, block count, and upcoming guidance so you're never guessing what's next.
+
+### Getting Started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# visit http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Name | Required | Description |
+| --- | --- | --- |
+| `OPENAI_API_KEY` | No | Enables high-fidelity plans via OpenAI. Without it, the app falls back to the local heuristic planner. |
+| `OPENAI_MODEL` | No | Override the default `gpt-4.1-mini` model used by the `/api/routine` route. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a `.env.local` file and add the variables you need:
 
-## Learn More
+```
+OPENAI_API_KEY=sk-...
+OPENAI_MODEL=gpt-4.1-mini
+```
 
-To learn more about Next.js, take a look at the following resources:
+Restart `npm run dev` after changing env vars.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Script | Description |
+| --- | --- |
+| `npm run dev` | Start Next.js in development mode with hot reloading. |
+| `npm run lint` | Run ESLint against the entire project. |
+| `npm run build` | Produce an optimized production build. |
+| `npm run start` | Serve the production build. |
 
-## Deploy on Vercel
+### Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Any Next.js-friendly platform (Vercel, Netlify, Render, etc.) works. Ensure the `OPENAI_API_KEY` secret is configured in your hosting provider, or accept the built-in offline heuristic planner if API access is unavailable.
